@@ -14,9 +14,9 @@
     },
     "darwin": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/illustrator-extension-v1.6.0/VideoVault_Illustrator_mac_1.6.0.pkg",
-      "checksumSha256": "a42f0c30897b28a0e69c95506e41a41be6b95ad5e609602ac725d5cd991ee356",
+      "checksumSha256": "bdaa5879b52a4752bcb247cae7eee47875e1407b1ab5d69ca07c24112afb2463",
       "packageType": "pkg",
-      "size": 198917
+      "size": 202524
     }
   }
 }
