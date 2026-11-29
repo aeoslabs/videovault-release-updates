@@ -14,9 +14,9 @@
     },
     "darwin": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/photoshop-extension-v1.6.0/VideoVault_Photoshop_mac_1.6.0.pkg",
-      "checksumSha256": "b074d3141075ebddabe9c17d54a0e789f7a2a993fd996ced770f3d9a3bc73a62",
+      "checksumSha256": "d4059fd3723e61234fda9cffb15055d7a3bfe6e84615448d889ed231fcf9d2d8",
       "packageType": "pkg",
-      "size": 202279
+      "size": 202973
     }
   }
 }
