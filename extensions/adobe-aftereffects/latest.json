@@ -14,9 +14,9 @@
     },
     "darwin": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/aftereffects-extension-v1.6.0/VideoVault_AfterEffects_mac_1.6.0.pkg",
-      "checksumSha256": "d9487e609b11e0d73e024ab1444e51bc8d09462b17b5f4f2ba95d226187c927c",
+      "checksumSha256": "2212b38e7fad134102fbcf0cf28f1bb5ec18eaa6051639f23165f0284d797c9a",
       "packageType": "pkg",
-      "size": 202158
+      "size": 202853
     }
   }
 }
