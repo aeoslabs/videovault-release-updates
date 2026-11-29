@@ -7,9 +7,9 @@
   "platforms": {
     "win32": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/aftereffects-extension-v1.6.0/VideoVault_AfterEffects_Windows_1.6.0.zip",
-      "checksumSha256": "8ccb79b2fa7bf0124bbd01beec021d59907b72c35bfa24ee467ca42aefc3dccc",
+      "checksumSha256": "52b27b5e11a94c56650ffea7aac5e1995be3afec099d8896ef96144616ee6afc",
       "packageType": "zip",
-      "size": 203400,
+      "size": 204089,
       "extensionFolderName": "videovault-aftereffects-extension"
     },
     "darwin": {
