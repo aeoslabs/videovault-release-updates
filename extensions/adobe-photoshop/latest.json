@@ -7,9 +7,9 @@
   "platforms": {
     "win32": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/photoshop-extension-v1.6.0/VideoVault_Photoshop_Windows_1.6.0.zip",
-      "checksumSha256": "f17169feb923695fb180fe85e328b432d371cd239bc82492e3ec1dd01fc3aa19",
+      "checksumSha256": "c0dd0d4d5f6728c01c8b069ebdfdc0b4e05fd96ae9a6dad94415881cac653687",
       "packageType": "zip",
-      "size": 203031,
+      "size": 203720,
       "extensionFolderName": "videovault-photoshop-extension"
     },
     "darwin": {
