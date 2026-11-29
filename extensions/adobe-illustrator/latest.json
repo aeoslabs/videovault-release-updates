@@ -7,9 +7,9 @@
   "platforms": {
     "win32": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/illustrator-extension-v1.6.0/VideoVault_Illustrator_Windows_1.6.0.zip",
-      "checksumSha256": "74236717409dc89c8e97a6aaf8ed7e7ba152f18d9516193f6e1abf39846468df",
+      "checksumSha256": "4f5b775528d0a3625fbf73bfe4054c1c6309bcc061aa15ce2e604ae8965a0e01",
       "packageType": "zip",
-      "size": 203364,
+      "size": 204053,
       "extensionFolderName": "videovault-illustrator-extension"
     },
     "darwin": {
