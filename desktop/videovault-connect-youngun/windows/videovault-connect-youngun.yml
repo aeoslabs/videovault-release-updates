@@ -1,0 +1,8 @@
+version: 1.3.305
+files:
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.305/VideoVault-Connect-Youngun-Setup-1.3.305.exe
+    sha512: S3MawnHl9AsP6z3cSDq8OPMeKLrfV+dA+GrFOHqfNEkBptRbDp9dy0B2/xiaTENquIXsEgbZKQvVXeMy66GYyw==
+    size: 165586168
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.305/VideoVault-Connect-Youngun-Setup-1.3.305.exe
+sha512: S3MawnHl9AsP6z3cSDq8OPMeKLrfV+dA+GrFOHqfNEkBptRbDp9dy0B2/xiaTENquIXsEgbZKQvVXeMy66GYyw==
+releaseDate: '2026-12-01T13:38:28.674Z'
