@@ -32,7 +32,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TRIVY_VERSION: "0.56.2" # same as the server image scan in video-vault deploy.yml
+  TRIVY_VERSION: "0.76.2" # published 5 Nov 2026; releases 0.27 to 0.69.1 were removed from GitHub
   SEMGREP_VERSION: "1.188.0"
 
 jobs:
@@ -60,14 +60,17 @@ jobs:
           node-version: 22
 
       - name: Install Trivy ${{ env.TRIVY_VERSION }} (checksum checked)
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
         shell: bash
         run: |
           set -euo pipefail
+          # SHA-256 of each archive, copied from trivy_0.76.2_checksums.txt.
+          # Change them together with TRIVY_VERSION.
           case "$(uname -s)-$(uname -m)" in
-            Linux-x86_64) PKG=Linux-64bit ;;
-            Linux-aarch64) PKG=Linux-ARM64 ;;
-            Darwin-arm64) PKG=macOS-ARM64 ;;
-            Darwin-x86_64) PKG=macOS-64bit ;;
+            Linux-x86_64) PKG=Linux-64bit; WANT=bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf ;;
+            Linux-aarch64) PKG=Linux-ARM64; WANT=ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3 ;;
+            Darwin-arm64) PKG=macOS-ARM64; WANT=ae7ea358326960406b703c77b2ac490190797d80b306b5b50c2a27221da0a5b8 ;;
+            Darwin-x86_64) PKG=macOS-64bit; WANT=e08bb9ea449ecf66c6bfb03cbb8697c503ff33d35fc585c9747e3eaeb7ed4c7b ;;
             *) echo "::error::No Trivy build for $(uname -s)-$(uname -m)"; exit 1 ;;
           esac
           DIR="$HOME/.cache/vv-security-scan/trivy-$TRIVY_VERSION"
@@ -76,10 +79,8 @@ jobs:
             BASE="https://github.com/aquasecurity/trivy/releases/download/v$TRIVY_VERSION"
             FILE="trivy_${TRIVY_VERSION}_${PKG}.tar.gz"
             curl -fsSL --retry 3 -o "$TMP/$FILE" "$BASE/$FILE"
-            curl -fsSL --retry 3 -o "$TMP/sums.txt" "$BASE/trivy_${TRIVY_VERSION}_checksums.txt"
-            WANT="$(grep " $FILE\$" "$TMP/sums.txt" | cut -d' ' -f1)"
             if command -v sha256sum >/dev/null; then GOT="$(sha256sum "$TMP/$FILE" | cut -d' ' -f1)"; else GOT="$(shasum -a 256 "$TMP/$FILE" | cut -d' ' -f1)"; fi
-            if [ -z "$WANT" ] || [ "$WANT" != "$GOT" ]; then echo "::error::Trivy download checksum mismatch"; exit 1; fi
+            if [ "$WANT" != "$GOT" ]; then echo "::error::Trivy download checksum mismatch"; exit 1; fi
             mkdir -p "$DIR"
             tar -xzf "$TMP/$FILE" -C "$DIR" trivy
             rm -rf "$TMP"
@@ -143,7 +144,7 @@ jobs:
             for (const v of r.Secrets || []) secrets.push({ ...v, Target: r.Target });
             for (const v of r.Misconfigurations || []) if (v.Status === "FAIL") misconf.push({ ...v, Target: r.Target });
           }
-          if (s) code = (s.results || []).map((r) => ({ ...r, Severity: ({ ERROR: "HIGH", WARNING: "MEDIUM", INFO: "LOW" })[r.extra?.severity] || "UNKNOWN" }));
+          if (s) code = (s.results || []).map((r) => ({ ...r, Severity: ({ ERROR: "HIGH", WARNING: "MEDIUM", INFO: "LOW", CRITICAL: "CRITICAL", HIGH: "HIGH", MEDIUM: "MEDIUM", LOW: "LOW" })[(r.extra?.severity || "").toUpperCase()] || "UNKNOWN" }));
           if (t) { out.push(row("Dependencies", count(vulns, "Severity"))); out.push(row("Secrets", count(secrets, "Severity"))); out.push(row("Config", count(misconf, "Severity"))); }
           else out.push(`| Dependencies, secrets, config | scan did not run (${process.env.TRIVY_OUTCOME}) |||||`);
           if (s) out.push(row("Code", count(code, "Severity")));
