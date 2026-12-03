@@ -100,7 +100,7 @@ jobs:
           export DOCKER_CONFIG="$(mktemp -d)"
           SKIP=(--skip-dirs '**/node_modules' --skip-dirs security-scan-out --skip-dirs .git)
           trivy fs --quiet --cache-dir "$HOME/.cache/vv-security-scan/trivy-db" \
-            --scanners vuln,secret,misconfig "${SKIP[@]}" \
+            --scanners vuln,secret,misconfig --include-dev-deps --list-all-pkgs "${SKIP[@]}" \
             --format json --output security-scan-out/trivy.json .
           trivy convert --quiet --format table --output security-scan-out/trivy.txt security-scan-out/trivy.json
           trivy convert --quiet --format cyclonedx --output security-scan-out/sbom.cdx.json security-scan-out/trivy.json
@@ -153,6 +153,10 @@ jobs:
           else out.push(`| Dependencies, secrets, config | scan did not run (${process.env.TRIVY_OUTCOME}) |||||`);
           if (s) out.push(row("Code", count(code, "Severity")));
           else out.push(`| Code | scan did not run (${process.env.SEMGREP_OUTCOME}) |||||`);
+          if (t) {
+            const scanned = (t.Results || []).filter((r) => r.Class === "lang-pkgs" || r.Class === "os-pkgs");
+            out.push("", `Lockfiles scanned: ${scanned.length ? scanned.map((r) => `\`${r.Target}\` (${(r.Packages || []).length} packages)`).join(", ") : "none in this repo"}. Development dependencies are included.`);
+          }
           const crit = vulns.filter((v) => ["CRITICAL", "HIGH"].includes(v.Severity));
           if (crit.length) {
             out.push("", "### Critical and high dependency advisories", "", "| Severity | Package | Installed | Fixed in | Advisory | Lockfile |", "|---|---|---|---|---|---|");
