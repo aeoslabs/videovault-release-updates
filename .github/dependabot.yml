@@ -1,0 +1,11 @@
+# Dependabot security updates only (free on every GitHub plan).
+# open-pull-requests-limit 0 turns off routine version bumps, so the only PRs
+# Dependabot opens are fixes for known vulnerabilities. Alerts and security
+# updates must also be switched on in Settings > Code security.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
