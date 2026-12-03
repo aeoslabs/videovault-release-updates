@@ -94,6 +94,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p security-scan-out
+          # The vulnerability database is a public OCI image. An empty Docker
+          # config stops Trivy from calling a credential helper the runner may
+          # not have (ys-mac-mini points at Docker Desktop's, which is absent).
+          export DOCKER_CONFIG="$(mktemp -d)"
           SKIP=(--skip-dirs '**/node_modules' --skip-dirs security-scan-out --skip-dirs .git)
           trivy fs --quiet --cache-dir "$HOME/.cache/vv-security-scan/trivy-db" \
             --scanners vuln,secret,misconfig "${SKIP[@]}" \
