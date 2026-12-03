@@ -99,7 +99,9 @@ jobs:
           # not have (ys-mac-mini points at Docker Desktop's, which is absent).
           export DOCKER_CONFIG="$(mktemp -d)"
           SKIP=(--skip-dirs '**/node_modules' --skip-dirs security-scan-out --skip-dirs .git)
-          trivy fs --quiet --cache-dir "$HOME/.cache/vv-security-scan/trivy-db" \
+          # Low priority: on our own runners other jobs (timing-sensitive tests)
+          # share the machine, and a scan must never slow them down.
+          nice -n 15 trivy fs --quiet --cache-dir "$HOME/.cache/vv-security-scan/trivy-db" \
             --scanners vuln,secret,misconfig --include-dev-deps --list-all-pkgs "${SKIP[@]}" \
             --format json --output security-scan-out/trivy.json .
           trivy convert --quiet --format table --output security-scan-out/trivy.txt security-scan-out/trivy.json
@@ -120,7 +122,7 @@ jobs:
           fi
           mkdir -p security-scan-out
           # Exit code 0 even with findings; it fails only when the scan itself breaks.
-          "$VENV/bin/semgrep" scan --config p/default --metrics=off --quiet --jobs 2 --max-memory 2000 \
+          nice -n 15 "$VENV/bin/semgrep" scan --config p/default --metrics=off --quiet --jobs 1 --max-memory 2000 \
             --exclude node_modules --exclude security-scan-out \
             --json --output security-scan-out/semgrep.json .
 
