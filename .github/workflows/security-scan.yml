@@ -93,13 +93,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p .security-scan
-          SKIP=(--skip-dirs '**/node_modules' --skip-dirs .security-scan --skip-dirs .git)
+          mkdir -p security-scan-out
+          SKIP=(--skip-dirs '**/node_modules' --skip-dirs security-scan-out --skip-dirs .git)
           trivy fs --quiet --cache-dir "$HOME/.cache/vv-security-scan/trivy-db" \
             --scanners vuln,secret,misconfig "${SKIP[@]}" \
-            --format json --output .security-scan/trivy.json .
-          trivy convert --quiet --format table --output .security-scan/trivy.txt .security-scan/trivy.json
-          trivy convert --quiet --format cyclonedx --output .security-scan/sbom.cdx.json .security-scan/trivy.json
+            --format json --output security-scan-out/trivy.json .
+          trivy convert --quiet --format table --output security-scan-out/trivy.txt security-scan-out/trivy.json
+          trivy convert --quiet --format cyclonedx --output security-scan-out/sbom.cdx.json security-scan-out/trivy.json
 
       - name: Scan code (Semgrep CE)
         id: semgrep
@@ -114,11 +114,11 @@ jobs:
             python3 -m venv "$VENV"
             "$VENV/bin/pip" install --quiet --disable-pip-version-check "semgrep==$SEMGREP_VERSION"
           fi
-          mkdir -p .security-scan
+          mkdir -p security-scan-out
           # Exit code 0 even with findings; it fails only when the scan itself breaks.
           "$VENV/bin/semgrep" scan --config p/default --metrics=off --quiet --jobs 2 --max-memory 2000 \
-            --exclude node_modules --exclude .security-scan \
-            --json --output .security-scan/semgrep.json .
+            --exclude node_modules --exclude security-scan-out \
+            --json --output security-scan-out/semgrep.json .
 
       - name: Sum up the findings
         if: ${{ !cancelled() }}
@@ -127,7 +127,7 @@ jobs:
           TRIVY_OUTCOME: ${{ steps.trivy.outcome }}
           SEMGREP_OUTCOME: ${{ steps.semgrep.outcome }}
         run: |
-          cat > .security-scan/summary.cjs <<'JS'
+          cat > security-scan-out/summary.cjs <<'JS'
           const fs = require("fs");
           const read = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
           const out = [];
@@ -135,8 +135,8 @@ jobs:
           const count = (items, key) => Object.fromEntries(sev.map((s) => [s, items.filter((i) => (i[key] || "").toUpperCase() === s).length]));
           const row = (name, c) => `| ${name} | ${sev.map((s) => c[s]).join(" | ")} |`;
           out.push("## Security scan", "");
-          const t = read(".security-scan/trivy.json");
-          const s = read(".security-scan/semgrep.json");
+          const t = read("security-scan-out/trivy.json");
+          const s = read("security-scan-out/semgrep.json");
           out.push(`| Check | ${sev.join(" | ")} |`, `|---|${sev.map(() => "---").join("|")}|`);
           let vulns = [], secrets = [], misconf = [], code = [];
           if (t) for (const r of t.Results || []) {
@@ -164,7 +164,7 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join("\n") + "\n");
           console.log(out.join("\n"));
           JS
-          node .security-scan/summary.cjs
+          node security-scan-out/summary.cjs
 
       - name: Keep the reports (90 days)
         if: ${{ !cancelled() }}
@@ -172,7 +172,7 @@ jobs:
         with:
           name: security-scan
           path: |
-            .security-scan/*.json
-            .security-scan/*.txt
+            security-scan-out/*.json
+            security-scan-out/*.txt
           retention-days: 90
           if-no-files-found: warn
