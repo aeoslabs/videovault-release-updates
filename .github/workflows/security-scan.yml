@@ -117,8 +117,17 @@ jobs:
           VENV="$HOME/.cache/vv-security-scan/semgrep-$SEMGREP_VERSION"
           if [ ! -x "$VENV/bin/semgrep" ]; then
             rm -rf "$VENV"
-            python3 -m venv "$VENV"
-            "$VENV/bin/pip" install --quiet --disable-pip-version-check "semgrep==$SEMGREP_VERSION"
+            if python3 -m venv "$VENV" 2>/dev/null; then
+              "$VENV/bin/pip" install --quiet --disable-pip-version-check "semgrep==$SEMGREP_VERSION"
+            else
+              # No venv module on this runner (Debian without python3-venv):
+              # install into a plain folder with PyPA's standalone pip.
+              rm -rf "$VENV"; mkdir -p "$VENV/lib" "$VENV/bin"
+              curl -fsSL --retry 3 -o "$VENV/pip.pyz" https://bootstrap.pypa.io/pip/pip.pyz
+              python3 "$VENV/pip.pyz" install --quiet --disable-pip-version-check --target "$VENV/lib" "semgrep==$SEMGREP_VERSION"
+              printf '#!/bin/sh\nPYTHONPATH="%s/lib" exec "%s/lib/bin/semgrep" "$@"\n' "$VENV" "$VENV" > "$VENV/bin/semgrep"
+              chmod +x "$VENV/bin/semgrep"
+            fi
           fi
           mkdir -p security-scan-out
           # Exit code 0 even with findings; it fails only when the scan itself breaks.
@@ -167,6 +176,10 @@ jobs:
               const k = `${v.PkgName}@${v.InstalledVersion}:${v.VulnerabilityID}`; if (seen.has(k)) continue; seen.add(k);
               out.push(`| ${v.Severity} | ${v.PkgName} | ${v.InstalledVersion} | ${v.FixedVersion || "no fix yet"} | ${v.VulnerabilityID} | ${v.Target} |`);
             }
+          }
+          if (secrets.length) {
+            out.push("", "### Possible secrets (values never printed)", "", "| Severity | File | Line | Rule |", "|---|---|---|---|");
+            for (const x of secrets) out.push(`| ${x.Severity} | ${x.Target} | ${x.StartLine || ""} | ${x.Title} |`);
           }
           for (const x of secrets) console.log(`::warning file=${x.Target},line=${x.StartLine || 1}::Possible secret: ${x.Title} (${x.RuleID})`);
           for (const x of code.filter((c) => c.Severity === "HIGH")) console.log(`::warning file=${x.path},line=${x.start?.line || 1}::${x.check_id.split(".").pop()}: ${(x.extra?.message || "").split("\n")[0].slice(0, 200)}`);
