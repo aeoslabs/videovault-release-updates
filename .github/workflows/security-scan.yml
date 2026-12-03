@@ -1,0 +1,201 @@
+name: Security scan
+
+# Vulnerability scanning for this repo (hq board issue: see the PR that added this file).
+#   - Dependencies: every lockfile, against the public advisory databases (Trivy).
+#   - Secrets: keys, tokens and passwords committed to the repo (Trivy).
+#   - Config: Dockerfiles, compose files, workflow and infra files (Trivy).
+#   - Code: common security bugs in our own source (Semgrep Community Edition,
+#     the free open source engine, ruleset p/default).
+#   - SBOM: a CycloneDX list of every dependency, kept as audit evidence.
+# Reports are kept as a run artifact for 90 days and summed up on the run page.
+#
+# Findings never fail the check: CI warns, it never blocks (VV, 13 Nov 2026), and an
+# advisory published today against an old dependency must not turn an unrelated PR
+# red. Fix findings in their own PR. A broken scanner fails only the weekly and
+# manual runs, so a PR is never held up by a download hiccup.
+#
+# Free tools only, no keys, no new secrets. Public repo: GitHub-hosted minutes are free here.
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  schedule:
+    - cron: "30 2 * * 1" # Mondays 8:00 AM IST: new advisories against unchanged code
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  TRIVY_VERSION: "0.76.2" # published 5 Nov 2026; releases 0.27 to 0.69.1 were removed from GitHub
+  SEMGREP_VERSION: "1.188.0"
+
+jobs:
+  scan:
+    name: Dependencies, secrets, config and code
+    runs-on: ubuntu-latest
+    # Only our own branches run here; a fork's code never does.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # On our own runners other workflows reuse node_modules from this
+          # folder; keep it and remove every other leftover file instead.
+          clean: false
+
+      - name: Remove files left by earlier jobs (keeps node_modules)
+        shell: bash
+        run: git clean -ffdx -e node_modules
+
+      - name: Set up Node.js (for the summary)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Trivy ${{ env.TRIVY_VERSION }} (checksum checked)
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # SHA-256 of each archive, copied from trivy_0.76.2_checksums.txt.
+          # Change them together with TRIVY_VERSION.
+          case "$(uname -s)-$(uname -m)" in
+            Linux-x86_64) PKG=Linux-64bit; WANT=bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf ;;
+            Linux-aarch64) PKG=Linux-ARM64; WANT=ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3 ;;
+            Darwin-arm64) PKG=macOS-ARM64; WANT=ae7ea358326960406b703c77b2ac490190797d80b306b5b50c2a27221da0a5b8 ;;
+            Darwin-x86_64) PKG=macOS-64bit; WANT=e08bb9ea449ecf66c6bfb03cbb8697c503ff33d35fc585c9747e3eaeb7ed4c7b ;;
+            *) echo "::error::No Trivy build for $(uname -s)-$(uname -m)"; exit 1 ;;
+          esac
+          DIR="$HOME/.cache/vv-security-scan/trivy-$TRIVY_VERSION"
+          if [ ! -x "$DIR/trivy" ]; then
+            TMP="$(mktemp -d)"
+            BASE="https://github.com/aquasecurity/trivy/releases/download/v$TRIVY_VERSION"
+            FILE="trivy_${TRIVY_VERSION}_${PKG}.tar.gz"
+            curl -fsSL --retry 3 -o "$TMP/$FILE" "$BASE/$FILE"
+            if command -v sha256sum >/dev/null; then GOT="$(sha256sum "$TMP/$FILE" | cut -d' ' -f1)"; else GOT="$(shasum -a 256 "$TMP/$FILE" | cut -d' ' -f1)"; fi
+            if [ "$WANT" != "$GOT" ]; then echo "::error::Trivy download checksum mismatch"; exit 1; fi
+            mkdir -p "$DIR"
+            tar -xzf "$TMP/$FILE" -C "$DIR" trivy
+            rm -rf "$TMP"
+          fi
+          echo "$DIR" >> "$GITHUB_PATH"
+
+      - name: Scan dependencies, secrets and config (Trivy)
+        id: trivy
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p security-scan-out
+          # The vulnerability database is a public OCI image. An empty Docker
+          # config stops Trivy from calling a credential helper the runner may
+          # not have (ys-mac-mini points at Docker Desktop's, which is absent).
+          export DOCKER_CONFIG="$(mktemp -d)"
+          SKIP=(--skip-dirs '**/node_modules' --skip-dirs security-scan-out --skip-dirs .git)
+          # Low priority: on our own runners other jobs (timing-sensitive tests)
+          # share the machine, and a scan must never slow them down.
+          nice -n 15 trivy fs --quiet --cache-dir "$HOME/.cache/vv-security-scan/trivy-db" \
+            --scanners vuln,secret,misconfig --include-dev-deps --list-all-pkgs "${SKIP[@]}" \
+            --format json --output security-scan-out/trivy.json .
+          trivy convert --quiet --format table --output security-scan-out/trivy.txt security-scan-out/trivy.json
+          trivy convert --quiet --format cyclonedx --output security-scan-out/sbom.cdx.json security-scan-out/trivy.json
+
+      - name: Scan code (Semgrep CE)
+        id: semgrep
+        if: ${{ !cancelled() }}
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VENV="$HOME/.cache/vv-security-scan/semgrep-$SEMGREP_VERSION"
+          if [ ! -x "$VENV/bin/semgrep" ]; then
+            rm -rf "$VENV"
+            if python3 -m venv "$VENV" 2>/dev/null; then
+              "$VENV/bin/pip" install --quiet --disable-pip-version-check "semgrep==$SEMGREP_VERSION"
+            else
+              # No venv module on this runner (Debian without python3-venv):
+              # install into a plain folder with PyPA's standalone pip.
+              rm -rf "$VENV"; mkdir -p "$VENV/lib" "$VENV/bin"
+              curl -fsSL --retry 3 -o "$VENV/pip.pyz" https://bootstrap.pypa.io/pip/pip.pyz
+              python3 "$VENV/pip.pyz" install --quiet --disable-pip-version-check --target "$VENV/lib" "semgrep==$SEMGREP_VERSION"
+              printf '#!/bin/sh\nPYTHONPATH="%s/lib" exec "%s/lib/bin/semgrep" "$@"\n' "$VENV" "$VENV" > "$VENV/bin/semgrep"
+              chmod +x "$VENV/bin/semgrep"
+            fi
+          fi
+          mkdir -p security-scan-out
+          # Exit code 0 even with findings; it fails only when the scan itself breaks.
+          nice -n 15 "$VENV/bin/semgrep" scan --config p/default --metrics=off --quiet --jobs 1 --max-memory 2000 \
+            --exclude node_modules --exclude security-scan-out \
+            --json --output security-scan-out/semgrep.json .
+
+      - name: Sum up the findings
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          TRIVY_OUTCOME: ${{ steps.trivy.outcome }}
+          SEMGREP_OUTCOME: ${{ steps.semgrep.outcome }}
+        run: |
+          cat > security-scan-out/summary.cjs <<'JS'
+          const fs = require("fs");
+          const read = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
+          const out = [];
+          const sev = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "UNKNOWN"];
+          const count = (items, key) => Object.fromEntries(sev.map((s) => [s, items.filter((i) => (i[key] || "").toUpperCase() === s).length]));
+          const row = (name, c) => `| ${name} | ${sev.map((s) => c[s]).join(" | ")} |`;
+          out.push("## Security scan", "");
+          const t = read("security-scan-out/trivy.json");
+          const s = read("security-scan-out/semgrep.json");
+          out.push(`| Check | ${sev.join(" | ")} |`, `|---|${sev.map(() => "---").join("|")}|`);
+          let vulns = [], secrets = [], misconf = [], code = [];
+          if (t) for (const r of t.Results || []) {
+            for (const v of r.Vulnerabilities || []) vulns.push({ ...v, Target: r.Target });
+            for (const v of r.Secrets || []) secrets.push({ ...v, Target: r.Target });
+            for (const v of r.Misconfigurations || []) if (v.Status === "FAIL") misconf.push({ ...v, Target: r.Target });
+          }
+          if (s) code = (s.results || []).map((r) => ({ ...r, Severity: ({ ERROR: "HIGH", WARNING: "MEDIUM", INFO: "LOW", CRITICAL: "CRITICAL", HIGH: "HIGH", MEDIUM: "MEDIUM", LOW: "LOW" })[(r.extra?.severity || "").toUpperCase()] || "UNKNOWN" }));
+          if (t) { out.push(row("Dependencies", count(vulns, "Severity"))); out.push(row("Secrets", count(secrets, "Severity"))); out.push(row("Config", count(misconf, "Severity"))); }
+          else out.push(`| Dependencies, secrets, config | scan did not run (${process.env.TRIVY_OUTCOME}) |||||`);
+          if (s) out.push(row("Code", count(code, "Severity")));
+          else out.push(`| Code | scan did not run (${process.env.SEMGREP_OUTCOME}) |||||`);
+          if (t) {
+            const scanned = (t.Results || []).filter((r) => r.Class === "lang-pkgs" || r.Class === "os-pkgs");
+            out.push("", `Lockfiles scanned: ${scanned.length ? scanned.map((r) => `\`${r.Target}\` (${(r.Packages || []).length} packages)`).join(", ") : "none in this repo"}. Development dependencies are included.`);
+          }
+          const crit = vulns.filter((v) => ["CRITICAL", "HIGH"].includes(v.Severity));
+          if (crit.length) {
+            out.push("", "### Critical and high dependency advisories", "", "| Severity | Package | Installed | Fixed in | Advisory | Lockfile |", "|---|---|---|---|---|---|");
+            const seen = new Set();
+            for (const v of crit.sort((a, b) => sev.indexOf(a.Severity) - sev.indexOf(b.Severity))) {
+              const k = `${v.PkgName}@${v.InstalledVersion}:${v.VulnerabilityID}`; if (seen.has(k)) continue; seen.add(k);
+              out.push(`| ${v.Severity} | ${v.PkgName} | ${v.InstalledVersion} | ${v.FixedVersion || "no fix yet"} | ${v.VulnerabilityID} | ${v.Target} |`);
+            }
+          }
+          if (secrets.length) {
+            out.push("", "### Possible secrets (values never printed)", "", "| Severity | File | Line | Rule |", "|---|---|---|---|");
+            for (const x of secrets) out.push(`| ${x.Severity} | ${x.Target} | ${x.StartLine || ""} | ${x.Title} |`);
+          }
+          for (const x of secrets) console.log(`::warning file=${x.Target},line=${x.StartLine || 1}::Possible secret: ${x.Title} (${x.RuleID})`);
+          for (const x of code.filter((c) => c.Severity === "HIGH")) console.log(`::warning file=${x.path},line=${x.start?.line || 1}::${x.check_id.split(".").pop()}: ${(x.extra?.message || "").split("\n")[0].slice(0, 200)}`);
+          out.push("", "Full reports, including the SBOM, are in the run artifact `security-scan`. Findings never fail this check; fix them in their own PR.");
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join("\n") + "\n");
+          console.log(out.join("\n"));
+          JS
+          node security-scan-out/summary.cjs
+
+      - name: Keep the reports (90 days)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-scan
+          path: |
+            security-scan-out/*.json
+            security-scan-out/*.txt
+          retention-days: 90
+          if-no-files-found: warn
