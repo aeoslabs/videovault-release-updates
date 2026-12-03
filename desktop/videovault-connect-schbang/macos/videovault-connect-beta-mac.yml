@@ -1,11 +1,11 @@
-version: 1.3.305
+version: 1.3.306
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.305/VideoVault-Connect-Schbang-1.3.305-arm64.zip
-    sha512: FndEx3Emos01Wo0rwQWeHqDW4UiNoT7VfXi/IrKr05RlffJFSJn52XrIXiM41YjKhsdlTL7V1RGiBZfVb4w2Dw==
-    size: 200740488
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.305/VideoVault-Connect-Schbang-1.3.305-arm64.dmg
-    sha512: HEUsfDm8/G/nYKpg0jfArbBc/GRO+nMQDAgJgyJZc4f+dbtOIgbAxivMi4OGf7ikqnQR727RIo1b/cJWW6Tu8w==
-    size: 208036740
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.305/VideoVault-Connect-Schbang-1.3.305-arm64.zip
-sha512: FndEx3Emos01Wo0rwQWeHqDW4UiNoT7VfXi/IrKr05RlffJFSJn52XrIXiM41YjKhsdlTL7V1RGiBZfVb4w2Dw==
-releaseDate: '2026-11-30T06:58:11.799Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.306/VideoVault-Connect-Schbang-1.3.306-arm64.zip
+    sha512: zNoRZOrKJ4n1SftEGFjse0d9iemdC0bK6tffEHXaZzgY3ixXetDmzhP5tL/Zaw/U8yjv3fl5ZUa/XtrMU1UMwg==
+    size: 198010240
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.306/VideoVault-Connect-Schbang-1.3.306-arm64.dmg
+    sha512: ScKyUp+lyvaPsU6hGkWd3XZ9FGAhWUU9iz68QNUhW282GFdJW2N+tYJmect4YPYDfEI9YmvSrAmZN4JzEoNOOg==
+    size: 205267016
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.306/VideoVault-Connect-Schbang-1.3.306-arm64.zip
+sha512: zNoRZOrKJ4n1SftEGFjse0d9iemdC0bK6tffEHXaZzgY3ixXetDmzhP5tL/Zaw/U8yjv3fl5ZUa/XtrMU1UMwg==
+releaseDate: '2026-12-03T07:10:30.474Z'
