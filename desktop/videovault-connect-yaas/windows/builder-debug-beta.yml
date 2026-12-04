@@ -113,8 +113,8 @@ nsis:
     !addincludedir "D:\a\VideoVault-Desktop-App\VideoVault-Desktop-App\build"
     !include "D:\a\VideoVault-Desktop-App\VideoVault-Desktop-App\build\installer.nsh"
     !addplugindir /x86-unicode "C:\Users\runneradmin\AppData\Local\electron-builder\Cache\nsis\nsis-resources-3.4.1\plugins\x86-unicode"
-    !include "C:\Users\RUNNER~1\AppData\Local\Temp\t-G9CYkw\0-messages.nsh"
-    !include "C:\Users\RUNNER~1\AppData\Local\Temp\t-G9CYkw\1-messages.nsh"
+    !include "C:\Users\RUNNER~1\AppData\Local\Temp\t-YlVoYf\0-messages.nsh"
+    !include "C:\Users\RUNNER~1\AppData\Local\Temp\t-YlVoYf\1-messages.nsh"
 
     Var newStartMenuLink
     Var oldStartMenuLink
