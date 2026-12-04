@@ -1,8 +1,8 @@
-version: 1.3.321
+version: 1.3.325
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.321/VideoVault-Connect-Setup-1.3.321.exe
-    sha512: BQ9rL/y7r2a4BjL3z0ZiTkm7I+QBgNMJEo+RZEU74W0qzIl+3CjUlBdyP6YiB8hpZjDRl4UjC1psMTMKQtWKSw==
-    size: 165691290
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.321/VideoVault-Connect-Setup-1.3.321.exe
-sha512: BQ9rL/y7r2a4BjL3z0ZiTkm7I+QBgNMJEo+RZEU74W0qzIl+3CjUlBdyP6YiB8hpZjDRl4UjC1psMTMKQtWKSw==
-releaseDate: '2026-12-03T21:37:28.074Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.325/VideoVault-Connect-Setup-1.3.325.exe
+    sha512: XRXLJIuqbIvsBlJQec5qW6clGmi6mZCLaGBupYjXK6lnScx75j+0yt4dqywYL4Lgt+HbllXDljVQtIyzV7vBLw==
+    size: 165735533
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.325/VideoVault-Connect-Setup-1.3.325.exe
+sha512: XRXLJIuqbIvsBlJQec5qW6clGmi6mZCLaGBupYjXK6lnScx75j+0yt4dqywYL4Lgt+HbllXDljVQtIyzV7vBLw==
+releaseDate: '2026-12-04T04:41:40.117Z'
