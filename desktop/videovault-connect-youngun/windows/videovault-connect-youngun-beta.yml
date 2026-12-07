@@ -1,8 +1,8 @@
-version: 1.3.331
+version: 1.3.333
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.331/VideoVault-Connect-Youngun-Setup-1.3.331.exe
-    sha512: 7uFJRiz5jSgJ9UdCaphQflIl39aEgql2A0g/nRXUHg/pRIs4tWyuBa9l9wWpoxhY49hN0T1qQ+AehD64VyAPGw==
-    size: 165644393
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.331/VideoVault-Connect-Youngun-Setup-1.3.331.exe
-sha512: 7uFJRiz5jSgJ9UdCaphQflIl39aEgql2A0g/nRXUHg/pRIs4tWyuBa9l9wWpoxhY49hN0T1qQ+AehD64VyAPGw==
-releaseDate: '2026-12-05T07:11:04.431Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.333/VideoVault-Connect-Youngun-Setup-1.3.333.exe
+    sha512: oQuKKuSxlN95f8y9uJ4w8U+eIO0Fq4oC0NJE21ySGzwcMWQGim/0WWP+uz14Rg5MriNqaFfKWqzF8yH+V4kkmQ==
+    size: 165644422
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.333/VideoVault-Connect-Youngun-Setup-1.3.333.exe
+sha512: oQuKKuSxlN95f8y9uJ4w8U+eIO0Fq4oC0NJE21ySGzwcMWQGim/0WWP+uz14Rg5MriNqaFfKWqzF8yH+V4kkmQ==
+releaseDate: '2026-12-07T10:16:25.593Z'
