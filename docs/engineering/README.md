@@ -12,6 +12,14 @@ How we build features so they work in the field the first time. Start with [FIEL
 | `skills/brainstorming/` | From obra/superpowers (MIT, 22f0b46): the brief and the questions, steps 1 and 4 |
 | `skills/verification-before-completion/` | From obra/superpowers: no "done" without fresh evidence, steps 6 and 7 |
 | `skills/systematic-debugging/` | From obra/superpowers: root cause first, for every field issue |
+| `skills/blast-radius/` | From cursor/plugins pstack (MIT, 728c59d): what a diff breaks beyond grep, one safety fact proved by running code |
+| `skills/benchmark-checklist/` | From pstack: vet a measured number (limiter, tuning, errors, repeats) before reporting it |
+| `skills/engineering-principles/` | 8 pstack principles merged into one skill: idempotency, shared state, domain model, boundaries, tests, premise |
+| `skills/why/` | From pstack, typed only: why code is this way, from commits, PRs, issues and RCAs |
+| `skills/test-value-audit/` | Ported from garrytan/gstack test-audit (MIT, be20e6f), typed only: retire low-value tests in approved batches |
+| `skills/blind-review/review-checklist.md` | Ported from gstack review: where the blind reviewer looks and the blocker gate |
+| `skills/pr/`, `skills/writing-for-agents/`, `skills/codebase-design/` | From mattpocock/skills (MIT, de544d8): PR body shape, writing skills and CLAUDE.md, deep-module vocabulary |
+| `skills/handoff/`, `skills/retro/`, `skills/to-questionnaire/`, `skills/wait-what/` | From mattpocock/skills, typed only: handoff note, session retro, questionnaire for someone else, re-explain plainly |
 | `tools/breakpoints.mjs` | Breakpoints for agents: attach to `--inspect`, print values, set state, hold a pause; one line per hit |
 | `tools/field-check.mjs` | The CI check. Warns on missing notes, never fails |
 | `tools/sync.mjs` | Copies all of this into an app |
@@ -26,3 +34,13 @@ node engineering/tools/sync.mjs ../video-vault
 ```
 
 `--check` tells you whether an app is behind.
+
+## Third-party packs reviewed 10 Dec 2026 (hq #973)
+
+What was taken is in the table above. What was left out, and why:
+
+- **garrytan/gstack**: not installed as a whole. Its setup adds global hooks to `~/.claude/settings.json`, checks GitHub for updates at every skill start, sends code to Codex for "outside voice" reviews by default, asks for telemetry, needs Bun, and its `/ship` and `/land-and-deploy` push, open PRs and deploy, which clashes with one deployer. Every gstack skill calls its own binaries, so only two plain-text methods were ported. office-hours, autoplan, plan reviews, spec, retro and context-save duplicate field-ready, brainstorming, addyosmani's skills or our handoff notes. careful/guard/freeze are hooks; if VV wants a destructive-command guard, it should be `permissions.deny` rules in a PR he merges.
+- **cursor/plugins pstack**: poteto-mode and its playbooks are an always-on mode with their own model routing, merges and force-pushes; setup-pstack writes `~/.claude/rules`; arena, swarm, interrogate and no-prose rely on other vendors' models; make-bot-ui runs `curl | sudo sh`; benny posts to Slack. Duplicates skipped: architect, how, tdd, figure-it-out, in-your-own-words, sharpen, recall, unslop, technical-writing, and 16 principles that ponytail, systematic-debugging, verification-before-completion and WORKING_RULES already cover. Two principles clash with mixed-version fleets and were dropped.
+- **mattpocock/skills**: code-review (would shadow the built-in /code-review), tdd, diagnosing-bugs, research, grill-me/grilling/grill-with-docs, to-spec and domain-modeling duplicate what we have. implement, implement-spec, triage, wayfinder, to-tickets and setup-matt-pocock-skills assume their own tracker labels and flow instead of the hq board. wizard writes secrets and hands people commands. git-guardrails and setup-pre-commit install hooks. misc/ and in-progress/ are frozen or unfinished.
+
+The vendored skills keep their upstream text below a "VideoVault notes" block, with no hooks and no scripts that run on their own. Typed-only skills (`disable-model-invocation`) cost no context until someone types their name.
