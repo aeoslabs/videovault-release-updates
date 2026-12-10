@@ -1,11 +1,11 @@
-version: 1.3.340
+version: 1.3.344
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.340/VideoVault-Connect-Schbang-1.3.340-arm64.zip
-    sha512: 3dxem/DuKdZwJHZGxsgynIuH+XliJGuYb4NsZ99x4Nhqy4gtICAEJyVI8rppA0IOksgDCGeTzqPDm0tqu+klZQ==
-    size: 198190866
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.340/VideoVault-Connect-Schbang-1.3.340-arm64.dmg
-    sha512: yZdkpyXbAC/hA/UE0bnp97Zk1RbrSjMRuyQGgy5V81EiyHlAihZtx1serVrn7ojXjaOW6VSWMvyhB41K4Ozp4w==
-    size: 205359105
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.340/VideoVault-Connect-Schbang-1.3.340-arm64.zip
-sha512: 3dxem/DuKdZwJHZGxsgynIuH+XliJGuYb4NsZ99x4Nhqy4gtICAEJyVI8rppA0IOksgDCGeTzqPDm0tqu+klZQ==
-releaseDate: '2026-12-08T10:49:28.025Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.344/VideoVault-Connect-Schbang-1.3.344-arm64.zip
+    sha512: jvGzlzHiEkNDsjNOaUkLQh+NlvRkwcPsRSzJ0dw52vN+ISpDgott29ywz25eiYBmdxajHnxtXahEvd4C8pTQ6w==
+    size: 198240764
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.344/VideoVault-Connect-Schbang-1.3.344-arm64.dmg
+    sha512: JPPpqUnHnHfBi3Gnies0S1sm7bS9NSXKUOb3b4oCI0zXlMAYsiGEyyL09/qG9iGvAtID5ozMmfx65HMubJybDg==
+    size: 205520921
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.344/VideoVault-Connect-Schbang-1.3.344-arm64.zip
+sha512: jvGzlzHiEkNDsjNOaUkLQh+NlvRkwcPsRSzJ0dw52vN+ISpDgott29ywz25eiYBmdxajHnxtXahEvd4C8pTQ6w==
+releaseDate: '2026-12-10T09:03:18.849Z'
