@@ -1,11 +1,11 @@
-version: 1.3.347
+version: 1.3.349
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.347/VideoVault-Connect-Youngun-1.3.347-arm64.zip
-    sha512: g60pS4Z3t3d4VCI0dhVUQWkVuSmwIENcrCXiyM6hD+4+KaLk3pDbLe0l2ToGSYMzfyOLJnwihQt4ZAT2SzcNFA==
-    size: 198235888
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.347/VideoVault-Connect-Youngun-1.3.347-arm64.dmg
-    sha512: vXR/AW1ZXUhtyElXQzh9KW6P3r5GqSELsYmtUqgFIwBOtyEBlLqXzK5FELq9dZbKhDkoF7yzqAoMun7778Djbg==
-    size: 206170978
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.347/VideoVault-Connect-Youngun-1.3.347-arm64.zip
-sha512: g60pS4Z3t3d4VCI0dhVUQWkVuSmwIENcrCXiyM6hD+4+KaLk3pDbLe0l2ToGSYMzfyOLJnwihQt4ZAT2SzcNFA==
-releaseDate: '2026-12-11T08:46:34.767Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.349/VideoVault-Connect-Youngun-1.3.349-arm64.zip
+    sha512: JE8rPL3fVUf96a8dJs+tm/SaQGZrBxGgtrBE9T5nYGuS00ISoCa5Cik5tmXRolIkWclCEphbBJ43AWtkxbpdbw==
+    size: 198243386
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.349/VideoVault-Connect-Youngun-1.3.349-arm64.dmg
+    sha512: CbnEgLWflVjnX8fGNoA3bEf7T8BrEsIXbbDgoPWygc6G7nhTid0qS3mAARvm+E/7o7+lJhec1jSnOqF/Hvgn8g==
+    size: 206209962
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-youngun-v1.3.349/VideoVault-Connect-Youngun-1.3.349-arm64.zip
+sha512: JE8rPL3fVUf96a8dJs+tm/SaQGZrBxGgtrBE9T5nYGuS00ISoCa5Cik5tmXRolIkWclCEphbBJ43AWtkxbpdbw==
+releaseDate: '2026-12-11T11:31:11.022Z'
