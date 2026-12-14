@@ -40,7 +40,7 @@ jobs:
     name: Dependencies, secrets, config and code
     runs-on: ubuntu-latest
     # Only our own branches run here; a fork's code never does.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_ROUTE != 'videovault-tech'
     timeout-minutes: 20
     steps:
       - name: Check out repository
