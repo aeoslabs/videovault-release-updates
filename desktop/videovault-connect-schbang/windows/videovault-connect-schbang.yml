@@ -1,8 +1,8 @@
-version: 1.3.344
+version: 1.3.348
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.344/VideoVault-Connect-Schbang-Setup-1.3.344.exe
-    sha512: xzdj8N0cBQt6D2jTMsxiDxaFkQD/ff17sZ/y5aj7F79uJsFXT5FvTYmUEMku8uYaWblc3Ck3ly+TomJPeuKgPg==
-    size: 165742950
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.344/VideoVault-Connect-Schbang-Setup-1.3.344.exe
-sha512: xzdj8N0cBQt6D2jTMsxiDxaFkQD/ff17sZ/y5aj7F79uJsFXT5FvTYmUEMku8uYaWblc3Ck3ly+TomJPeuKgPg==
-releaseDate: '2026-12-10T08:21:55.103Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.348/VideoVault-Connect-Schbang-Setup-1.3.348.exe
+    sha512: FUvX220gjCA/1RYIW0hDqgdorCn+Q4LbMTEJ6Q6EQV74f1ca4oP8MpsoWUhErwXXftCmG66+8rKDWAvYQu145Q==
+    size: 165959876
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-schbang-v1.3.348/VideoVault-Connect-Schbang-Setup-1.3.348.exe
+sha512: FUvX220gjCA/1RYIW0hDqgdorCn+Q4LbMTEJ6Q6EQV74f1ca4oP8MpsoWUhErwXXftCmG66+8rKDWAvYQu145Q==
+releaseDate: '2026-12-14T07:45:34.104Z'
