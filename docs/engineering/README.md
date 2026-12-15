@@ -4,6 +4,7 @@ How we build features so they work in the field the first time. Start with [FIEL
 
 | File | What it is |
 |---|---|
+| `skills/icm-architect/` | From rindig/icm-architect (MIT, 8bc2f56), added 14 Dec 2026 (hq #986): folder workspaces for agents with a check per step, and docs built from sources with every quote checked. `viz.py` left out (loads code from a CDN); never Restructure a repo or turn CLAUDE.md into a pointer without VV's go |
 | [FIELD_READY.md](FIELD_READY.md) | The 7 steps, the 15-release run that led to them, how to debug each part, VV's decisions |
 | [FIELD_CONDITIONS.md](FIELD_CONDITIONS.md) | What the real world does to the whole product (Connect, server, web, extensions, Central), one row per real incident |
 | [PR_NOTES.md](PR_NOTES.md) | The "Engineering notes" section every app's PR template carries |
