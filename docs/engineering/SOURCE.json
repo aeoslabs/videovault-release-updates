@@ -1,6 +1,6 @@
 {
   "from": "aeoslabs/videovault-hq/engineering",
-  "commit": "df73257",
+  "commit": "4ffd585",
   "note": "Do not edit these copies. Change videovault-hq and run engineering/tools/sync.mjs.",
   "files": {
     "docs/engineering/ALERT_ROUTING.md": "007252ebf95cad350181f3d79399fef7228eabc999bd22e7b8e17d2cce7a728d",
