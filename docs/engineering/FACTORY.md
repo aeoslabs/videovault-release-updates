@@ -34,5 +34,4 @@ Based on "Software factories, light and dark" by Addy Osmani (addyosmani.com/blo
 
 ## Not yet installed (needs VV's call)
 
-- Lights-off PRs deploying without a typed batch go. That changes automode rules, which only VV merges.
 - A nightly unattended clean-up loop (one small PR lowering the design-check baseline). Costs runner time each night.
