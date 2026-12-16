@@ -52,6 +52,7 @@ Every row comes from a real incident. A new field issue adds a row in the same P
 | FC-NAME-1 | Mac names ending in a space or a dot (U+F028, U+F029 over SMB) | C, S, X | "Raw Footage ", 12 Nov 2026 (also 4 failed drive prefetches on LF2: the drive returned the typed path that did not exist, Connect #121); 5 Predictions, 15 Oct 2026 | Find the shared path boundary; dry run with that name through every caller; a path that is not there must fail at the boundary, never be handed on |
 | FC-NAME-2 | Other odd names: Unicode NFD, emoji, long paths, Windows reserved names | C, S, X | Push refusals, Oct 2026 | Same, with each name |
 | FC-NAME-3 | A folder the user points us at was renamed or deleted | S, C | Remote Sync tasks on renamed folders, Hustle and POD1 | Dry run with the path gone; what the user sees and what recovers it |
+| FC-NAME-4 | The same folder name exists in several projects ("2026", "December", "Assets"), so a path matched by folder name alone picks the wrong project | S, W, C | Youngun B-Roll: "2026" picked in Amazon Music BAU saved into Pitch project work's own "2026", 10 Dec 2026 | Dry run with two projects that share a folder name, the wrong one first in the database; the exact workspace and project in the path must win, and the result must equal the folder picked |
 | FC-AI-1 | The user's own Claude or Codex calls our tools | C, S | Make Offline failed from Claude, 12 Nov 2026 | Dry run with the input a model really types (plain spaces, partial paths) |
 
 ## Accounts and access

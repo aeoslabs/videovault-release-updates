@@ -39,7 +39,7 @@ node engineering/tools/sync.mjs ../VideoVault-Desktop-App
 node engineering/tools/sync.mjs ../video-vault
 ```
 
-`--check` tells you whether an app is behind.
+`--check` tells you whether an app is behind. A nightly job, "Harness drift check" in `videovault-tech/vv-builds` (19:00 IST), runs `--check` for engineering and the design system on all 7 apps. On drift it comments on the open hq issue labelled `harness-drift` (or opens one) and the run goes red (VV, 16 Dec 2026). Fix drift in hq, then sync; never in the app.
 
 ## Third-party packs reviewed 10 Dec 2026 (hq #973)
 
