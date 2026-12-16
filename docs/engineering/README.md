@@ -4,10 +4,11 @@ How we build features so they work in the field the first time. Start with [FIEL
 
 | File | What it is |
 |---|---|
-| `skills/icm-architect/` | From rindig/icm-architect (MIT, 8bc2f56), added 14 Dec 2026 (hq #986): folder workspaces for agents with a check per step, and docs built from sources with every quote checked. `viz.py` left out (loads code from a CDN); never Restructure a repo or turn CLAUDE.md into a pointer without VV's go |
+| `skills/icm-architect/` | From rindig/icm-architect (MIT, 8bc2f56), added 14 Dec 2026 (hq #986): folder workspaces for agents with a check per step, and docs built from sources with every quote checked. `viz.py` left out (loads code from a CDN); never Restructure a repo without VV's go (CLAUDE.md as a pointer to AGENTS.md is now the rule everywhere, VV 16 Dec 2026) |
 | [FIELD_READY.md](FIELD_READY.md) | The 7 steps, the 15-release run that led to them, how to debug each part, VV's decisions |
 | [FIELD_CONDITIONS.md](FIELD_CONDITIONS.md) | What the real world does to the whole product (Connect, server, web, extensions, Central), one row per real incident |
 | [FACTORY.md](FACTORY.md) | The change chain (plan to closed issue), lights-off and lights-on changes, short loops, comprehension debt |
+| [agents/COMMON.md](agents/COMMON.md) | The rules every repo shares. `tools/sync.mjs` writes them into each app's `AGENTS.md` between markers; each app's `CLAUDE.md` is the one line `@AGENTS.md` (VV, 16 Dec 2026). `sync.mjs --check` fails when a repo drifts |
 | [PR_NOTES.md](PR_NOTES.md) | The "Engineering notes" section every app's PR template carries |
 | `skills/field-ready/` | Our skill: walks the 7 steps and asks VV the product questions |
 | `skills/premortem/` | From parcadei/Continuous-Claude-v3 (MIT, d07ff4b): verified risks, used at the end of the dry run |

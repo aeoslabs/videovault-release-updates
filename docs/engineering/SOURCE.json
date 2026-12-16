@@ -1,15 +1,15 @@
 {
   "from": "aeoslabs/videovault-hq/engineering",
-  "commit": "368082b",
+  "commit": "4ffd585",
   "note": "Do not edit these copies. Change videovault-hq and run engineering/tools/sync.mjs.",
   "files": {
     "docs/engineering/ALERT_ROUTING.md": "007252ebf95cad350181f3d79399fef7228eabc999bd22e7b8e17d2cce7a728d",
     "docs/engineering/CI_ROUTING.md": "228a333ce45717b040ea23da8ea8aad6de15d3212357f0852d70549f05882cce",
-    "docs/engineering/FACTORY.md": "ea211d87c193aeaebf267e1d81947be7ecab6569b6d1a79e88f3da847bf20f16",
+    "docs/engineering/FACTORY.md": "1c5ab9b9a6a6b745d5c99ad8fe145b933c00954169070389a736b751e9138610",
     "docs/engineering/FIELD_CONDITIONS.md": "9ddf09dd377b057588052f8c0771969c6f95953ffeab3faeb5d61c85199eb857",
     "docs/engineering/FIELD_READY.md": "2147e4bb8ab59dccf563ac8019c19f9e7ffa309f7c8ca9fc0517f97a861d562d",
     "docs/engineering/PR_NOTES.md": "aff2f7b99bac0987fa0e167c941fd75e86d5d1dce072302370ff4476f8dd9399",
-    "docs/engineering/README.md": "fea87865f4eccc47326ddf24e60e490b83ba78a0146f689bec365bbea4cf2aa2",
+    "docs/engineering/README.md": "a17a40372993dddf0a0856cdcb5490d987a4e6b2a1247d5e9500c3af71d85bf2",
     "docs/engineering/tools/field-check.mjs": "6c226ed1ee59614f465d4962cbe4028b63d90845f7f5ab055a4fe770cde18eec",
     "docs/engineering/tools/breakpoints.mjs": "df6b152bbff9c1affd6840f925008638f974a35bf35ad35a582ceb5fc6121836",
     ".claude/skills/benchmark-checklist/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
