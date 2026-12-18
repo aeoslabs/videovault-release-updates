@@ -190,13 +190,16 @@ jobs:
           JS
           node security-scan-out/summary.cjs
 
-      - name: Keep the reports (90 days)
+      # The findings are already in the job summary and the PR status; a full
+      # artifact store must not turn the check red (18 Dec: quota hit).
+      - name: Keep the reports (14 days)
         if: ${{ !cancelled() }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: security-scan
           path: |
             security-scan-out/*.json
             security-scan-out/*.txt
-          retention-days: 90
+          retention-days: 14
           if-no-files-found: warn
