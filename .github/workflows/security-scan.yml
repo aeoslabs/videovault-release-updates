@@ -126,7 +126,7 @@ jobs:
               curl -fsSL --retry 3 -o "$VENV/pip.pyz" https://bootstrap.pypa.io/pip/pip.pyz
               python3 "$VENV/pip.pyz" install --quiet --disable-pip-version-check --target "$VENV/lib" "semgrep==$SEMGREP_VERSION"
               # semgrep starts pysemgrep by name, so its script folder goes on PATH.
-            printf '#!/bin/sh\nPATH="%s/lib/bin:$PATH" PYTHONPATH="%s/lib" exec "%s/lib/bin/semgrep" "$@"\n' "$VENV" "$VENV" "$VENV" > "$VENV/bin/semgrep"
+              printf '#!/bin/sh\nPATH="%s/lib/bin:$PATH" PYTHONPATH="%s/lib" exec "%s/lib/bin/semgrep" "$@"\n' "$VENV" "$VENV" "$VENV" > "$VENV/bin/semgrep"
               chmod +x "$VENV/bin/semgrep"
             fi
           fi
