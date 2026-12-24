@@ -1,8 +1,8 @@
-version: 1.3.367
+version: 1.3.368
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.367/VideoVault-Connect-YAAS-Setup-1.3.367.exe
-    sha512: 2UVi6CL5RJ6JCmTVTlBgFsfIXrIYkTdr7/FB7/Hba3WqDhYlgtkmZQbOHM0FG3Hp7HCNWFnV/f35BkBWLKD62g==
-    size: 182807473
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.367/VideoVault-Connect-YAAS-Setup-1.3.367.exe
-sha512: 2UVi6CL5RJ6JCmTVTlBgFsfIXrIYkTdr7/FB7/Hba3WqDhYlgtkmZQbOHM0FG3Hp7HCNWFnV/f35BkBWLKD62g==
-releaseDate: '2026-12-24T08:51:54.874Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.368/VideoVault-Connect-YAAS-Setup-1.3.368.exe
+    sha512: YoinqrHCRdDBqf/UMjpT6Nu4S5W3xbAiFz5raw8rGMq6WPAh4KGaULXuUnUP4wHx2Xa2CU898Q52IGvHDY0MjA==
+    size: 182807977
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.368/VideoVault-Connect-YAAS-Setup-1.3.368.exe
+sha512: YoinqrHCRdDBqf/UMjpT6Nu4S5W3xbAiFz5raw8rGMq6WPAh4KGaULXuUnUP4wHx2Xa2CU898Q52IGvHDY0MjA==
+releaseDate: '2026-12-24T10:08:19.041Z'
