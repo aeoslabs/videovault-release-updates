@@ -1,11 +1,11 @@
-version: 1.3.371
+version: 1.3.372
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.371/VideoVault-Connect-YAAS-1.3.371-arm64.zip
-    sha512: RWH15J49lwDIUvpMqB5tzjPce59JNQnbz9NSxkfI1Njc5q/+wWK0KX+r971z4lKJEgi3IL6/Rdr0v0ehPdEpHA==
-    size: 213905669
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.371/VideoVault-Connect-YAAS-1.3.371-arm64.dmg
-    sha512: HgSqIY1szr1sSyGLamsr4HYTGVe7F3/4KJmZLJOk9z1TWOIp2Oc1rEywVnIkje71ZXZ2Rpdbn6PfqjyQ6th9LA==
-    size: 222383405
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.371/VideoVault-Connect-YAAS-1.3.371-arm64.zip
-sha512: RWH15J49lwDIUvpMqB5tzjPce59JNQnbz9NSxkfI1Njc5q/+wWK0KX+r971z4lKJEgi3IL6/Rdr0v0ehPdEpHA==
-releaseDate: '2026-12-26T16:18:51.586Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.372/VideoVault-Connect-YAAS-1.3.372-arm64.zip
+    sha512: wlAalSvoRBw/fnRnddTFq7+kko3a0OIbr4ovS5cuHyCvtxfOT5c1aMIDY7PgNTx0ap6hDYh8uAt8UJuHxeuuGQ==
+    size: 213908657
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.372/VideoVault-Connect-YAAS-1.3.372-arm64.dmg
+    sha512: gk6nHEQA0MeJN7gqFLrbx3cSLEyLlRp8sY/UvW7FXS0iVPdc8w13Kt7Yldv/45SQAEgWUkfN80xPEGqliMzTzg==
+    size: 222414920
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-yaas-v1.3.372/VideoVault-Connect-YAAS-1.3.372-arm64.zip
+sha512: wlAalSvoRBw/fnRnddTFq7+kko3a0OIbr4ovS5cuHyCvtxfOT5c1aMIDY7PgNTx0ap6hDYh8uAt8UJuHxeuuGQ==
+releaseDate: '2026-12-26T20:53:42.805Z'
