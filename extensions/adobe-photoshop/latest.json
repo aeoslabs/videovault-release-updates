@@ -1,31 +1,23 @@
 {
   "id": "com.aeos.videovault.photoshop",
   "name": "VideoVault Photoshop Extension",
-  "latestVersion": "1.6.0",
-  "releaseNotes": "- Your activity now reaches VideoVault even when the Connect desktop app is closed. The extension can send it straight to your VideoVault Server on its own. Connect still reports your activity too when it's open, so you may occasionally see one extra entry for the same moment of work; that doesn't affect anything you do in Photoshop.",
+  "latestVersion": "1.7.0",
+  "releaseNotes": "- Works more reliably together with VideoVault Connect. No change to how the panel looks or works.",
   "mandatory": false,
   "platforms": {
-    "win32": {
-      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/photoshop-extension-v1.6.0/VideoVault_Photoshop_Windows_1.6.0.zip",
-      "checksumSha256": "c0dd0d4d5f6728c01c8b069ebdfdc0b4e05fd96ae9a6dad94415881cac653687",
-      "packageType": "zip",
-      "size": 203720,
-      "extensionFolderName": "videovault-photoshop-extension"
-    },
-    "darwin": {
-      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/photoshop-extension-v1.6.0/VideoVault_Photoshop_mac_1.6.0.pkg",
-      "checksumSha256": "d4059fd3723e61234fda9cffb15055d7a3bfe6e84615448d889ed231fcf9d2d8",
-      "packageType": "pkg",
-      "size": 202973
-    }
-  },
-  "pending": {
     "win32": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/photoshop-extension-v1.7.0/VideoVault_Photoshop_Windows_1.7.0.zip",
       "checksumSha256": "f52a795fcc5f792983b7df321e542a32d4fa18f549c986bb4ab9412b7b0c5f38",
       "packageType": "zip",
       "size": 212973,
       "extensionFolderName": "videovault-photoshop-extension",
+      "version": "1.7.0"
+    },
+    "darwin": {
+      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/photoshop-extension-v1.7.0/VideoVault_Photoshop_mac_1.7.0.pkg",
+      "checksumSha256": "17035b434b473eb3452b4e57f9ebaec04c7b9abca637450eb34957df5cfcafe4",
+      "packageType": "pkg",
+      "size": 211305,
       "version": "1.7.0"
     }
   }
