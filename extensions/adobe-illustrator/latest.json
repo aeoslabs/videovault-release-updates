@@ -1,31 +1,23 @@
 {
   "id": "com.aeos.videovault.illustrator",
   "name": "VideoVault Illustrator Extension",
-  "latestVersion": "1.6.0",
-  "releaseNotes": "- Your activity now reaches VideoVault even when the Connect desktop app is closed. The extension can send it straight to your VideoVault Server on its own. Connect still reports your activity too when it's open, so you may occasionally see one extra entry for the same moment of work; that doesn't affect anything you do in Illustrator.",
+  "latestVersion": "1.7.0",
+  "releaseNotes": "- Works more reliably together with VideoVault Connect. No change to how the panel looks or works.",
   "mandatory": false,
   "platforms": {
-    "win32": {
-      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/illustrator-extension-v1.6.0/VideoVault_Illustrator_Windows_1.6.0.zip",
-      "checksumSha256": "4f5b775528d0a3625fbf73bfe4054c1c6309bcc061aa15ce2e604ae8965a0e01",
-      "packageType": "zip",
-      "size": 204053,
-      "extensionFolderName": "videovault-illustrator-extension"
-    },
-    "darwin": {
-      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/illustrator-extension-v1.6.0/VideoVault_Illustrator_mac_1.6.0.pkg",
-      "checksumSha256": "2b2a96e3a041087d64b96c11e99b8ce9db443d8a45e422a122a324657892d921",
-      "packageType": "pkg",
-      "size": 203205
-    }
-  },
-  "pending": {
     "win32": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/illustrator-extension-v1.7.0/VideoVault_Illustrator_Windows_1.7.0.zip",
       "checksumSha256": "bd774a2f22642c629aed5b7b2ffcb79a30ae7a2ef6f520a13b5f6f414457cebc",
       "packageType": "zip",
       "size": 213324,
       "extensionFolderName": "videovault-illustrator-extension",
+      "version": "1.7.0"
+    },
+    "darwin": {
+      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/illustrator-extension-v1.7.0/VideoVault_Illustrator_mac_1.7.0.pkg",
+      "checksumSha256": "450086c9139627a6ad974d7fbbf5501b62ffdb34a6899caa8f6848b3d07eba8a",
+      "packageType": "pkg",
+      "size": 211524,
       "version": "1.7.0"
     }
   }
