@@ -18,5 +18,15 @@
       "packageType": "pkg",
       "size": 203205
     }
+  },
+  "pending": {
+    "win32": {
+      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/illustrator-extension-v1.7.0/VideoVault_Illustrator_Windows_1.7.0.zip",
+      "checksumSha256": "bd774a2f22642c629aed5b7b2ffcb79a30ae7a2ef6f520a13b5f6f414457cebc",
+      "packageType": "zip",
+      "size": 213324,
+      "extensionFolderName": "videovault-illustrator-extension",
+      "version": "1.7.0"
+    }
   }
 }
