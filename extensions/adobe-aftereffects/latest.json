@@ -18,5 +18,15 @@
       "packageType": "pkg",
       "size": 202853
     }
+  },
+  "pending": {
+    "win32": {
+      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/aftereffects-extension-v1.7.0/VideoVault_AfterEffects_Windows_1.7.0.zip",
+      "checksumSha256": "63999073820d82c7453f10641ce949c9dde1525ace71c232fc1c32a6881b77b5",
+      "packageType": "zip",
+      "size": 213112,
+      "extensionFolderName": "videovault-aftereffects-extension",
+      "version": "1.7.0"
+    }
   }
 }
