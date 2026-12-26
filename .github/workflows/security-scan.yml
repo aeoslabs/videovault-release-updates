@@ -115,7 +115,7 @@ jobs:
         run: |
           set -euo pipefail
           VENV="$HOME/.cache/vv-security-scan/semgrep-$SEMGREP_VERSION"
-          if [ ! -x "$VENV/bin/semgrep" ]; then
+          if [ ! -x "$VENV/bin/semgrep" ] || ! "$VENV/bin/semgrep" --version >/dev/null 2>&1; then
             rm -rf "$VENV"
             if python3 -m venv "$VENV" 2>/dev/null; then
               "$VENV/bin/pip" install --quiet --disable-pip-version-check "semgrep==$SEMGREP_VERSION"
@@ -125,7 +125,8 @@ jobs:
               rm -rf "$VENV"; mkdir -p "$VENV/lib" "$VENV/bin"
               curl -fsSL --retry 3 -o "$VENV/pip.pyz" https://bootstrap.pypa.io/pip/pip.pyz
               python3 "$VENV/pip.pyz" install --quiet --disable-pip-version-check --target "$VENV/lib" "semgrep==$SEMGREP_VERSION"
-              printf '#!/bin/sh\nPYTHONPATH="%s/lib" exec "%s/lib/bin/semgrep" "$@"\n' "$VENV" "$VENV" > "$VENV/bin/semgrep"
+              # semgrep starts pysemgrep by name, so its script folder goes on PATH.
+              printf '#!/bin/sh\nPATH="%s/lib/bin:$PATH" PYTHONPATH="%s/lib" exec "%s/lib/bin/semgrep" "$@"\n' "$VENV" "$VENV" "$VENV" > "$VENV/bin/semgrep"
               chmod +x "$VENV/bin/semgrep"
             fi
           fi
@@ -189,13 +190,16 @@ jobs:
           JS
           node security-scan-out/summary.cjs
 
-      - name: Keep the reports (90 days)
+      # The findings are already in the job summary and the PR status; a full
+      # artifact store must not turn the check red (18 Dec: quota hit).
+      - name: Keep the reports (14 days)
         if: ${{ !cancelled() }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: security-scan
           path: |
             security-scan-out/*.json
             security-scan-out/*.txt
-          retention-days: 90
+          retention-days: 14
           if-no-files-found: warn
