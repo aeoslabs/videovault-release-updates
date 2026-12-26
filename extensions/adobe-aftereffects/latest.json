@@ -1,31 +1,23 @@
 {
   "id": "com.aeos.videovault.aftereffects",
   "name": "VideoVault After Effects Extension",
-  "latestVersion": "1.6.0",
-  "releaseNotes": "- Your activity now reaches VideoVault even when the Connect desktop app is closed. The extension can send it straight to your VideoVault Server on its own. Connect still reports your activity too when it's open, so you may occasionally see one extra entry for the same moment of work; that doesn't affect anything you do in After Effects.",
+  "latestVersion": "1.7.0",
+  "releaseNotes": "- Works more reliably together with VideoVault Connect. No change to how the panel looks or works.",
   "mandatory": false,
   "platforms": {
-    "win32": {
-      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/aftereffects-extension-v1.6.0/VideoVault_AfterEffects_Windows_1.6.0.zip",
-      "checksumSha256": "52b27b5e11a94c56650ffea7aac5e1995be3afec099d8896ef96144616ee6afc",
-      "packageType": "zip",
-      "size": 204089,
-      "extensionFolderName": "videovault-aftereffects-extension"
-    },
-    "darwin": {
-      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/aftereffects-extension-v1.6.0/VideoVault_AfterEffects_mac_1.6.0.pkg",
-      "checksumSha256": "2212b38e7fad134102fbcf0cf28f1bb5ec18eaa6051639f23165f0284d797c9a",
-      "packageType": "pkg",
-      "size": 202853
-    }
-  },
-  "pending": {
     "win32": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/aftereffects-extension-v1.7.0/VideoVault_AfterEffects_Windows_1.7.0.zip",
       "checksumSha256": "63999073820d82c7453f10641ce949c9dde1525ace71c232fc1c32a6881b77b5",
       "packageType": "zip",
       "size": 213112,
       "extensionFolderName": "videovault-aftereffects-extension",
+      "version": "1.7.0"
+    },
+    "darwin": {
+      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/aftereffects-extension-v1.7.0/VideoVault_AfterEffects_mac_1.7.0.pkg",
+      "checksumSha256": "bffdcd6f8c48f17d3a9e78a3e8ef2e746877b31ac8cfb0e8bcd652338e4c0032",
+      "packageType": "pkg",
+      "size": 210917,
       "version": "1.7.0"
     }
   }
