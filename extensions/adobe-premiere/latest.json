@@ -18,5 +18,15 @@
       "size": 832863,
       "extensionFolderName": "videovault-premiere-extension"
     }
+  },
+  "pending": {
+    "win32": {
+      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/premiere-extension-v1.21.0/VideoVault_Premiere_Pro_Windows_1.21.0.zip",
+      "checksumSha256": "b5466f93c435b8c3db350e7c3a78235275439fb705a99a7ceb20edbecdd0a951",
+      "packageType": "zip",
+      "size": 846273,
+      "extensionFolderName": "videovault-premiere-extension",
+      "version": "1.21.0"
+    }
   }
 }
