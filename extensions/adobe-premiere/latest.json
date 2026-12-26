@@ -1,25 +1,17 @@
 {
   "id": "com.aeos.videovault.premiere",
   "name": "VideoVault Premiere Extension",
-  "latestVersion": "1.20.3",
-  "releaseNotes": "- October 20, 2026\n- The macOS panel is now signed with VideoVault's Adobe signature, so Premiere loads it without \"debug mode\". The installer no longer turns debug mode on.\n- Nothing else changes for editors: the panel looks and works the same.",
+  "latestVersion": "1.21.0",
+  "releaseNotes": "- Works more reliably together with VideoVault Connect. No change to how the panel looks or works.",
   "mandatory": false,
   "platforms": {
     "darwin": {
-      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/premiere-extension-v1.20.3/VideoVault_Premier_Pro_mac_1.20.3.pkg",
-      "checksumSha256": "aa4f84a188fa4ab39d1d8b1520f990a67eb1cce28f0747bcebf698a93b8e65e1",
+      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/premiere-extension-v1.21.0/VideoVault_Premier_Pro_mac_1.21.0.pkg",
+      "checksumSha256": "39107c62a3fb7cbe92d5596dddf89b3fee9517e61f102b3356c3fe46a37b95c7",
       "packageType": "pkg",
-      "size": 843566
+      "size": 848309,
+      "version": "1.21.0"
     },
-    "win32": {
-      "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/premiere-extension-v1.20.2/VideoVault_Premiere_Pro_Windows_1.20.2.zip",
-      "checksumSha256": "8bd0d3644df45d807283dee111eba9d9bfa1dfccc8a20687907447cf76be4616",
-      "packageType": "zip",
-      "size": 832863,
-      "extensionFolderName": "videovault-premiere-extension"
-    }
-  },
-  "pending": {
     "win32": {
       "downloadUrl": "https://github.com/aeoslabs/videovault-release-updates/releases/download/premiere-extension-v1.21.0/VideoVault_Premiere_Pro_Windows_1.21.0.zip",
       "checksumSha256": "b5466f93c435b8c3db350e7c3a78235275439fb705a99a7ceb20edbecdd0a951",
