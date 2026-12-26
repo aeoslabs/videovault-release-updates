@@ -1,11 +1,11 @@
-version: 1.3.371
+version: 1.3.372
 files:
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.371/VideoVault-Connect-1.3.371-arm64.zip
-    sha512: VHMOMl/Rfsye7Im4UbdirZb5lUbANaxd4BFFR2mQIr7Bx8j3tfy109TQTKqOlghaEmw3l0GHXNlDHrq2mxRL4A==
-    size: 213890880
-  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.371/VideoVault-Connect-1.3.371-arm64.dmg
-    sha512: wRRR0XY1fy/8jUftIciBImJL0YAaWhKsys5Pc6+9N3f1uztJz+6+3rY8t5ZP3uLeRjQIyo60LPnjAvrMdOzv/Q==
-    size: 222361482
-path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.371/VideoVault-Connect-1.3.371-arm64.zip
-sha512: VHMOMl/Rfsye7Im4UbdirZb5lUbANaxd4BFFR2mQIr7Bx8j3tfy109TQTKqOlghaEmw3l0GHXNlDHrq2mxRL4A==
-releaseDate: '2026-12-26T15:40:07.497Z'
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.372/VideoVault-Connect-1.3.372-arm64.zip
+    sha512: 1mSfboHmgvquRB+nRJ5yE4yTwsfQeDWIitY9DNb0ZhZXB5fJdiX7NPKA9fCOcoJPWkXiodbzR0JJfteCK0019A==
+    size: 213893877
+  - url: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.372/VideoVault-Connect-1.3.372-arm64.dmg
+    sha512: CY7JUhzaZ6S0eNzWZ1kwVIidYtNfVT9goSifKrhkTMK6MpQJ1nQ3DoQAfttpXh/UnTuLyRsi0ryDrCFa1UEcpA==
+    size: 222365347
+path: https://github.com/aeoslabs/videovault-release-updates/releases/download/videovault-connect-v1.3.372/VideoVault-Connect-1.3.372-arm64.zip
+sha512: 1mSfboHmgvquRB+nRJ5yE4yTwsfQeDWIitY9DNb0ZhZXB5fJdiX7NPKA9fCOcoJPWkXiodbzR0JJfteCK0019A==
+releaseDate: '2026-12-26T20:44:54.824Z'
